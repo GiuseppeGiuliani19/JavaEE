@@ -12,8 +12,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 /**
- * Registra il segnale di uno schermo. L'indirizzo è pubblico, quindi accetta solo impianti esistenti
- * e un segnale ogni pochi secondi: nessuno può riempire il database.
+ * Registra il segnale di uno schermo autorizzato (vedi AccessKey). Accetta solo impianti esistenti
+ * e un segnale ogni pochi secondi: nemmeno uno schermo guasto può riempire il database.
  */
 @WebServlet("/DataLoggingServlet")
 public class DataLoggingServlet extends HttpServlet {

@@ -23,7 +23,17 @@ sh ./mvnw package         # Linux e macOS
 
 4. Copia `target/JavaEE-1.0-SNAPSHOT.war` in `webapps/JavaEE.war` dentro la cartella di Tomcat e avvia Tomcat.
 
-La pagina iniziale è <http://localhost:8080/JavaEE/>. Dynamic-Display-System usa la stessa porta: per tenerli accesi insieme avvialo con `SERVER_PORT=8081`.
+La pagina iniziale è <http://localhost:8080/JavaEE/>, visibile solo dal computer su cui gira Tomcat. Dynamic-Display-System usa la stessa porta: per tenerli accesi insieme avvialo con `SERVER_PORT=8081`.
+
+## Accesso dagli schermi
+
+Per aprire le pagine da altri dispositivi imposta nell'ambiente di Tomcat `CHIAVE_SCHERMI`, almeno 16 caratteri casuali.
+Su ogni schermo apri una volta la pagina con la chiave, per esempio `https://sito.it/JavaEE/html/palinsesto1.html?chiave=...`:
+la chiave sparisce dall'indirizzo e lo schermo resta autorizzato per un anno. Per revocare tutti gli accessi cambia la chiave.
+
+- Senza chiave ogni pagina, la mappa e i servizi rispondono «non trovato».
+- Dopo 5 chiavi sbagliate in 15 minuti l'indirizzo viene bloccato; dal sesto tentativo c'è un `AVVISO` nel registro di Tomcat.
+- In rete usa HTTPS, altrimenti la chiave viaggia in chiaro.
 
 Un impianto è attivo se ha trasmesso negli ultimi due minuti.
 

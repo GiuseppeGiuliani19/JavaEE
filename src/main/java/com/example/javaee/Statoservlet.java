@@ -13,9 +13,7 @@ import java.util.Locale;
 public class Statoservlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         response.setContentType("application/json;charset=UTF-8");
-        response.setHeader("Access-Control-Allow-Origin", "*");
-        response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-        response.setHeader("Access-Control-Allow-Headers", "Content-Type");
+        response.setHeader("Cache-Control", "no-store");
         try {
             // Loading MySQL JDBC Driver
             Class.forName("com.mysql.cj.jdbc.Driver");
