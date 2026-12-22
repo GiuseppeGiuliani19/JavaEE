@@ -6,6 +6,14 @@ import java.sql.SQLException;
 
 /** Database settings come from the environment, never from the source code. */
 final class Db {
+    static {
+        try { // dentro Tomcat il driver nel WAR non si registra da solo
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
+
     private Db() {
     }
 

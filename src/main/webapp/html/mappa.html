@@ -2,10 +2,10 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monitoring degli Impianti</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/kMVqEHE5Sc3gJ6sd1pbb6R6ywRoDtbIY1poClxCR69Ulr8ndmNHM+3zslXObi/8/YT6H4szsbK9lg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <style>
         html, body {
             height: 100%;
@@ -41,7 +41,7 @@
         }
         #data-table {
             width: 50%;
-            overflow: hidden;
+            overflow: auto;
             background-color: #ffffff;
             padding: 10px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
@@ -92,6 +92,16 @@
         .btn:hover {
             background-color: #45a049;
         }
+        * { box-sizing: border-box; }
+        #content { min-height: 0; flex: 1; }
+        td { overflow-wrap: anywhere; }
+        @media (max-width: 800px) {
+            html, body { height: auto; overflow: auto; }
+            #content { flex-direction: column; }
+            #map { width: 100%; height: 45vh; }
+            #data-table { width: 100%; margin: 10px 0 0; }
+        }
+        @media (min-width: 1900px) { body { font-size: 22px; } }
     </style>
 </head>
 <body>

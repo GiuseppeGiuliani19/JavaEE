@@ -24,7 +24,7 @@ img {
     top: -100px;
     margin: auto; 
     color: white; /* Colore del testo bianco */
-    font-size: 10em; /* Dimensione del carattere */
+    font-size: min(10rem, 15vw); /* Dimensione del carattere */
     font-family:"Courier New" ;
     text-align: center; /* Allinea il testo al centro */
     animation: neonFade 5s infinite;
@@ -67,4 +67,10 @@ img {
     bottom: 250px;
     left: 0;
     right: 0;
+}
+
+img { max-width: 90vw; max-height: 60vh; }
+
+@media (min-width: 1900px) {
+    img { width: 26vw; height: auto; }
 }

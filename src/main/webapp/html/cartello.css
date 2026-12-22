@@ -29,7 +29,7 @@ body {
 
 .neon-text {
     position: relative;
-    font-size: 6.5rem;
+    font-size: 6.6vw;
     font-family: "Times New Roman";
     font-weight:bold;
     left:-20px;
@@ -103,4 +103,16 @@ body {
     100% {
         background-position: 0% 50%;
     }
+}
+
+img {
+    max-width: 50vw;
+    height: 90vh;
+    object-fit: contain;
+}
+
+@media (orientation: portrait) {
+    body { flex-direction: column; }
+    img { max-width: 90vw; height: 50vh; }
+    .neon-text { font-size: 13vw; left: 0; }
 }
