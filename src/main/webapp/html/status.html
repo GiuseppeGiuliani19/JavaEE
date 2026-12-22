@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stato degli Impianti</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/kMVqEHE5Sc3gJ6sd1pbb6R6ywRoDtbIY1poClxCR69Ulr8ndmNHM+3zslXObi/8/YT6H4szsbK9lg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
         html, body {
             height: 100%;
@@ -65,6 +65,14 @@
         tr:hover {
             background-color: #ddd;
         }
+        * { box-sizing: border-box; }
+        .tables-container { height: auto; gap: 20px; }
+        td { overflow-wrap: anywhere; }
+        @media (max-width: 700px) {
+            .tables-container { flex-direction: column; padding: 10px; }
+            .table-wrapper { width: 100%; }
+        }
+        @media (min-width: 1900px) { body { font-size: 22px; } }
     </style>
 </head>
 <body>
@@ -102,27 +110,20 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         function loadPlantData() {
-            fetch('/MonitoringServlet')
+            fetch('../MonitoringServlet')
                 .then(function (response) { return response.json(); })
                 .then(function (plants) {
-                    var currentTime = Date.now();
                     var activeTableBody = document.getElementById('active-plants-table');
                     var inactiveTableBody = document.getElementById('inactive-plants-table');
+                    activeTableBody.replaceChildren();
+                    inactiveTableBody.replaceChildren();
 
                     plants.forEach(function (plant) {
-                        var lastSignalTime = new Date(plant.lastSignal);
-                        var timeDifference = (currentTime - lastSignalTime.getTime()) / 1000 / 60; // convertito in minuti
-                        var row;
-
-                        if (timeDifference <= 2) { // segnale inviato negli ultimi due minuti
-                            row = activeTableBody.insertRow();
-                            row.insertCell(0).textContent = plant.idImpianto;
-                            row.insertCell(1).textContent = lastSignalTime.toLocaleString();
-                        } else {
-                            row = inactiveTableBody.insertRow();
-                            row.insertCell(0).textContent = plant.idImpianto;
-                            row.insertCell(1).textContent = lastSignalTime.toLocaleString();
-                        }
+                        // "attivo" lo decide il server: segnale ricevuto negli ultimi due minuti
+                        var row = (plant.attivo ? activeTableBody : inactiveTableBody).insertRow();
+                        row.insertCell(0).textContent = plant.idImpianto;
+                        row.insertCell(1).textContent = plant.lastSignal
+                            ? new Date(plant.lastSignal).toLocaleString('it-IT') : 'mai';
                     });
                 })
                 .catch(function (error) {
@@ -130,6 +131,7 @@
                 });
         }
         loadPlantData();
+        setInterval(loadPlantData, 30000);
     });
 </script>
 </body>

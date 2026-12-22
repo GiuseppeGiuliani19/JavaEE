@@ -15,7 +15,7 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 4em;
+    font-size: max(4rem, 8vw);
     text-align: center;
     color: transparent;
     background: linear-gradient(to right, #ff3366, #ff9900);
@@ -34,7 +34,7 @@ body {
 }
 img {
     position: absolute;
-    width: 5%;
+    width: max(5%, 36px);
 
     transform: translateY(-50%);
     opacity: 0;

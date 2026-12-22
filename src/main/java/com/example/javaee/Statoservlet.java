@@ -12,7 +12,7 @@ import java.util.Locale;
 @WebServlet("/Statoimpianti")
 public class Statoservlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        response.setContentType("application/json");
+        response.setContentType("application/json;charset=UTF-8");
         response.setHeader("Access-Control-Allow-Origin", "*");
         response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
         response.setHeader("Access-Control-Allow-Headers", "Content-Type");
@@ -21,7 +21,7 @@ public class Statoservlet extends HttpServlet {
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             // Establishing connection
-            try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/db_web", "root", "Socialdex19!");
+            try (Connection conn = Db.connect();
                  Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery(
                          "SELECT i.idimpianto, MAX(s.timestamp) AS last_signal " +
@@ -34,8 +34,8 @@ public class Statoservlet extends HttpServlet {
                     long lastSignalEpoch = lastSignal != null ? lastSignal.getTime() : 0;
                     long now = System.currentTimeMillis();
                     boolean hasRecentSignal = lastSignal != null && (now - lastSignalEpoch) < 120000;
-                    jsonBuilder.append(String.format(Locale.ENGLISH, "{\"idImpianto\": %d, \"lastSignal\": \"%s\", \"hasRecentSignal\": %b},",
-                            rs.getInt("idimpianto"), lastSignal, hasRecentSignal));
+                    jsonBuilder.append(String.format(Locale.ENGLISH, "{\"idImpianto\": %d, \"lastSignal\": %s, \"hasRecentSignal\": %b},",
+                            rs.getInt("idimpianto"), Db.jsonTime(lastSignal), hasRecentSignal));
                 }
                 if (jsonBuilder.length() > 1) jsonBuilder.setLength(jsonBuilder.length() - 1);
                 jsonBuilder.append("]");
