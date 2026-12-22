@@ -33,6 +33,11 @@ final class Db {
         return out.toString();
     }
 
+    /** Istante in formato ISO, uguale per ogni browser e fuso orario, oppure null. */
+    static String jsonTime(java.sql.Timestamp time) {
+        return time == null ? "null" : "\"" + time.toInstant() + "\"";
+    }
+
     private static String env(String name, String fallback) {
         String value = System.getenv(name);
         return value == null ? fallback : value;

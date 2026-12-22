@@ -30,6 +30,7 @@
 <div id="led-wall"></div>
 <div id="info-bar">Time: <span id="current-time"></span> - Weather: <span id="weather"></span></div>
 
+<script src="meteo.js"></script>
 <script>
     async function sendReport() {
         const idImpianto = 1; // ID statico dell'impianto
@@ -103,33 +104,12 @@ function updateWeather() {
   getWeather(38.115688, 13.361267);
 }
 
-function getWeather(latitude, longitude) {
-  const apiKey = 'bf0f5c3cde1969b4a63489f65ed2ed8f'; 
-  const url = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${apiKey}&units=metric`;
-
-  fetch(url)
-    .then(response => response.json())
-    .then(data => {
-      const weatherDescription = data.weather[0].description;
-      const temperature = data.main.temp;
-      const temperatureString = temperature + "°C";
-
-      document.getElementById('weather').textContent = `${weatherDescription} - ${temperatureString}`;
-    })
-    .catch(error => {
-      console.error('Errore nel recuperare i dati meteo :', error);
-      document.getElementById('weather').textContent = "Errore nel recuperare i dati meteo .";
-    });
-}
-
-
-
-
-
 loadPlaylist("xml2.xml");
 
 setInterval(updateTime, 1000);
 updateWeather();
+setInterval(updateWeather, 15 * 60 * 1000);
+updateTime();
 
 </script>
 </body>
