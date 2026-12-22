@@ -21,7 +21,7 @@ public class MonitoringServlet extends HttpServlet {
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             // Establishing connection
-            try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/db_web", "root", "Socialdex19!");
+            try (Connection conn = Db.connect();
                  Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery(
                          "SELECT i.idimpianto, i.descrizione, i.latitudine, i.longitudine, MAX(s.timestamp) AS last_signal " +
@@ -34,7 +34,7 @@ public class MonitoringServlet extends HttpServlet {
                     boolean isActive = (now - lastSignalEpoch) < 120000;
                     // Usa Locale.ENGLISH per garantire che il separatore decimale sia il punto
                     jsonBuilder.append(String.format(Locale.ENGLISH, "{\"idImpianto\": %d, \"descrizione\": \"%s\", \"latitude\": %.6f, \"longitude\": %.6f, \"lastSignal\": \"%s\", \"attivo\": %b},",
-                            rs.getInt("idimpianto"), rs.getString("descrizione"), rs.getDouble("latitudine"), rs.getDouble("longitudine"), rs.getTimestamp("last_signal"), isActive));
+                            rs.getInt("idimpianto"), Db.json(rs.getString("descrizione")), rs.getDouble("latitudine"), rs.getDouble("longitudine"), rs.getTimestamp("last_signal"), isActive));
                 }
                 if (jsonBuilder.length() > 1) jsonBuilder.setLength(jsonBuilder.length() - 1);
                 jsonBuilder.append("]");

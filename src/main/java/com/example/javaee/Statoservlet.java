@@ -21,7 +21,7 @@ public class Statoservlet extends HttpServlet {
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             // Establishing connection
-            try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/db_web", "root", "Socialdex19!");
+            try (Connection conn = Db.connect();
                  Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery(
                          "SELECT i.idimpianto, MAX(s.timestamp) AS last_signal " +

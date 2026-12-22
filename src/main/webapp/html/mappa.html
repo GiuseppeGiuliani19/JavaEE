@@ -129,7 +129,7 @@
         }).addTo(map);
 
         function loadPlantData() {
-            fetch('/MonitoringServlet')
+            fetch('../MonitoringServlet')
                 .then(function (response) { return response.json(); })
                 .then(function (plants) {
                     var tableBody = document.getElementById('plants-table');

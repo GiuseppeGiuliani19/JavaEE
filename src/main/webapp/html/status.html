@@ -102,7 +102,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         function loadPlantData() {
-            fetch('/MonitoringServlet')
+            fetch('../MonitoringServlet')
                 .then(function (response) { return response.json(); })
                 .then(function (plants) {
                     var currentTime = Date.now();

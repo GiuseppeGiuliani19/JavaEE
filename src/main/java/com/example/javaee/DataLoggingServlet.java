@@ -11,17 +11,26 @@ import java.sql.*;
 @WebServlet("/DataLoggingServlet")
 public class DataLoggingServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        int idImpianto = Integer.parseInt(request.getParameter("idImpianto"));
-        int idPalinsesto = Integer.parseInt(request.getParameter("idPalinsesto"));
-        int idCartellone = Integer.parseInt(request.getParameter("idCartellone"));
-        int durata = Integer.parseInt(request.getParameter("durata"));
+        int idImpianto;
+        int idPalinsesto;
+        int idCartellone;
+        int durata;
+        try {
+            idImpianto = Integer.parseInt(request.getParameter("idImpianto"));
+            idPalinsesto = Integer.parseInt(request.getParameter("idPalinsesto"));
+            idCartellone = Integer.parseInt(request.getParameter("idCartellone"));
+            durata = Integer.parseInt(request.getParameter("durata"));
+        } catch (NumberFormatException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Parametri non validi");
+            return;
+        }
 
         try {
             // Explicitly load MySQL JDBC driver to ensure it is available to the DriverManager
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             // Connection setup and execution of the PreparedStatement
-            try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/db_web", "root", "Socialdex19!")) {
+            try (Connection conn = Db.connect()) {
                 System.out.println("Connection established successfully.");
 
                 PreparedStatement pstmt = conn.prepareStatement(
